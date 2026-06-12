@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="600.0" prefWidth="950.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tony.erp.controller.ClientController">
+    <children>
+        <VBox spacing="20.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="15.0">
+                    <children>
+                        <Label text="Gestión de Clientes (CRM)">
+                            <font>
+                                <Font name="System Bold" size="24.0" />
+                            </font>
+                        </Label>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <TextField fx:id="txtBuscar" prefWidth="280.0" promptText="🔍 Buscar por NIF, Nombre o Email..." style="-fx-background-radius: 15;" />
+                    </children>
+                </HBox>
+
+                <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+                    <children>
+                        <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+                            <children>
+                                <TableView fx:id="tblClients" VBox.vgrow="ALWAYS">
+                                    <columns>
+                                        <TableColumn fx:id="colId" prefWidth="50.0" text="ID" />
+                                        <TableColumn fx:id="colNif" prefWidth="100.0" text="NIF / CIF" />
+                                        <TableColumn fx:id="colName" prefWidth="200.0" text="Nombre / Razón Social" />
+                                        <TableColumn fx:id="colEmail" prefWidth="180.0" text="Email" />
+                                        <TableColumn fx:id="colPhone" prefWidth="120.0" text="Teléfono" />
+                                        <TableColumn fx:id="colStatus" prefWidth="90.0" text="Estado" />
+                                    </columns>
+                                    <columnResizePolicy>
+                                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                                    </columnResizePolicy>
+                                </TableView>
+                            </children>
+                        </VBox>
+
+                        <VBox prefWidth="320.0" spacing="12.0" style="-fx-background-color: #f8f9fa; -fx-padding: 20; -fx-background-radius: 10; -fx-border-color: #e3e6f0; -fx-border-radius: 10;">
+                            <children>
+                                <Label text="Ficha del Cliente">
+                                    <font>
+                                        <Font name="System Bold" size="16.0" />
+                                    </font>
+                                </Label>
+
+                                <Label text="ID" />
+                                <TextField fx:id="txtFormId" editable="false" style="-fx-background-color: #eaecf4;" />
+
+                                <Label text="NIF / CIF *" />
+                                <TextField fx:id="txtNif" promptText="Ej: 12345678X" />
+
+                                <Label text="Nombre Completo *" />
+                                <TextField fx:id="txtName" promptText="Ej: Aluminios S.L." />
+
+                                <Label text="Correo Electrónico" />
+                                <TextField fx:id="txtEmail" promptText="ejemplo@cliente.com" />
+
+                                <Label text="Teléfono" />
+                                <TextField fx:id="txtPhone" promptText="Ej: 600123456" />
+
+                                <Separator prefWidth="200.0">
+                                    <VBox.margin>
+                                        <Insets top="5.0" />
+                                    </VBox.margin>
+                                </Separator>
+
+                                <Button fx:id="btnGuardar" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleGuardarCliente" style="-fx-background-color: #4e73df; -fx-text-fill: white; -fx-font-weight: bold;" text="💾 GUARDAR CLIENTE" />
+
+                                <Button fx:id="btnEliminar" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleEliminarCliente" style="-fx-background-color: #e74a3b; -fx-text-fill: white; -fx-font-weight: bold;" text="🗑️ ELIMINAR REGISTRO" />
+
+                                <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#limpiarFormulario" text="🧹 Limpiar Campos" />
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>

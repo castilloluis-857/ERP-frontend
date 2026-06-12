@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="700.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tony.erp.controller.DashboardController">
+
+    <left>
+        <VBox prefWidth="240.0" spacing="15.0" style="-fx-background-color: #2c3e50;" alignment="BASELINE_CENTER">
+            <children>
+
+                <Label text="GLOBAL ERP" textFill="WHITE">
+                    <font>
+                        <Font name="System Bold" size="22.0" />
+                    </font>
+                    <VBox.margin>
+                        <Insets bottom="30.0" />
+                    </VBox.margin>
+                </Label>
+
+                <Button fx:id="btnProductos" alignment="BASELINE_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleMostrarProductos" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-cursor: hand;" text="📦 Productos">
+                    <font>
+                        <Font size="16.0" />
+                    </font>
+                    <padding>
+                        <Insets bottom="10.0" left="15.0" top="10.0" />
+                    </padding>
+                </Button>
+
+                <Button fx:id="btnClientes" alignment="BASELINE_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleMostrarClientes" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-cursor: hand;" text="👥 Clientes">
+                    <font>
+                        <Font size="16.0" />
+                    </font>
+                    <padding>
+                        <Insets bottom="10.0" left="15.0" top="10.0" />
+                    </padding>
+                </Button>
+
+                <Button fx:id="btnVentas" alignment="BASELINE_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleMostrarVentas" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-cursor: hand;" text="🛒 Ventas">
+                    <font>
+                        <Font size="16.0" />
+                    </font>
+                    <padding>
+                        <Insets bottom="10.0" left="15.0" top="10.0" />
+                    </padding>
+                </Button>
+
+                <Button fx:id="btnUsuarios" alignment="BASELINE_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleMostrarUsuarios" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-cursor: hand;" text="Usuarios">
+                    <font>
+                        <Font size="16.0" />
+                    </font>
+                    <padding>
+                        <Insets bottom="10.0" left="15.0" top="10.0" />
+                    </padding>
+                </Button>
+
+                <VBox prefHeight="200.0" prefWidth="100.0" VBox.vgrow="ALWAYS" />
+
+                <Button fx:id="btnCerrarSesion" alignment="BASELINE_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleCerrarSesion" style="-fx-background-color: transparent; -fx-text-fill: #e74c3c; -fx-cursor: hand;" text="🔒 Cerrar Sesión">
+                    <font>
+                        <Font name="System Bold" size="16.0" />
+                    </font>
+                    <padding>
+                        <Insets bottom="10.0" left="15.0" top="10.0" />
+                    </padding>
+                </Button>
+
+            </children>
+            <padding>
+                <Insets bottom="20.0" left="10.0" right="10.0" top="30.0" />
+            </padding>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="contentArea" style="-fx-background-color: #f5f6fa;" BorderPane.alignment="CENTER">
+            <children>
+                <Label text="Seleccione una opción del menú izquierdo para comenzar" textFill="#7f8c8d">
+                    <font>
+                        <Font size="16.0" />
+                    </font>
+                </Label>
+            </children>
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+        </StackPane>
+    </center>
+</BorderPane>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" spacing="15.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.tony.erp.controller.LoginController" style="-fx-padding: 30;">
+
+    <Label text="ERP SYSTEM - LOGIN" style="-fx-font-weight: bold; -fx-font-size: 18;"/>
+
+    <TextField fx:id="txtUsuario" promptText="Usuario" prefWidth="200"/>
+    <PasswordField fx:id="txtPassword" promptText="Contraseña" prefWidth="200"/>
+
+    <Button text="Iniciar Sesión" onAction="#onLoginButtonClick" prefWidth="200"
+            style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+    <Label fx:id="lblMensaje" />
+</VBox>

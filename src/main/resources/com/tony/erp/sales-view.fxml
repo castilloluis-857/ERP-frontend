@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<TabPane fx:id="tabPanePrincipal" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tony.erp.controller.SaleController">
+    <tabs>
+        <Tab text="🛒 Nueva Venta / Caja">
+            <content>
+                <HBox prefHeight="600.0" prefWidth="850.0" spacing="15.0">
+                    <padding>
+                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                    </padding>
+                    <children>
+                        <VBox spacing="15.0" HBox.hgrow="ALWAYS">
+                            <children>
+                                <HBox alignment="CENTER_LEFT" spacing="15.0" style="-fx-background-color: #ffffff; -fx-background-radius: 5; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 1);">
+                                    <padding>
+                                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                                    </padding>
+                                    <children>
+                                        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                                            <children>
+                                                <Label text="Seleccionar Producto:" textFill="#555555">
+                                                    <font><Font name="System Bold" size="12.0" /></font>
+                                                </Label>
+                                                <ComboBox fx:id="cbProductos" maxWidth="1.1797693134862315E308" prefHeight="30.0" promptText="Buscar producto..." style="-fx-cursor: hand;" />
+                                            </children>
+                                        </VBox>
+                                        <VBox spacing="5.0" prefWidth="100.0">
+                                            <children>
+                                                <Label text="Cantidad:" textFill="#555555">
+                                                    <font><Font name="System Bold" size="12.0" /></font>
+                                                </Label>
+                                                <Spinner fx:id="spCantidad" editable="true" prefHeight="30.0" />
+                                            </children>
+                                        </VBox>
+                                        <Button fx:id="btnAgregar" mnemonicParsing="false" onAction="#handleAgregarProducto" prefHeight="30.0" style="-fx-background-color: #2e7d32; -fx-cursor: hand;" text="➕ Añadir" textFill="white">
+                                            <font><Font name="System Bold" size="12.0" /></font>
+                                            <HBox.margin><Insets top="20.0" /></HBox.margin>
+                                        </Button>
+                                    </children>
+                                </HBox>
+
+                                <TableView fx:id="tvCarrito" style="-fx-background-radius: 5;" VBox.vgrow="ALWAYS">
+                                    <columns>
+                                        <TableColumn fx:id="colProducto" prefWidth="250.0" text="Producto" />
+                                        <TableColumn fx:id="colPrecio" prefWidth="100.0" text="Precio Unitario" />
+                                        <TableColumn fx:id="colCantidad" prefWidth="80.0" text="Cantidad" />
+                                        <TableColumn fx:id="colSubtotal" prefWidth="110.0" text="Subtotal" />
+                                    </columns>
+                                    <columnResizePolicy>
+                                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                                    </columnResizePolicy>
+                                </TableView>
+                            </children>
+                        </VBox>
+
+                        <VBox prefWidth="250.0" spacing="15.0" style="-fx-background-color: #ffffff; -fx-background-radius: 5; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 1);">
+                            <padding>
+                                <Insets bottom="20.0" left="15.0" right="15.0" top="20.0" />
+                            </padding>
+                            <children>
+                                <Label text="Resumen de Venta" textFill="#2c3e50">
+                                    <font><Font name="System Bold" size="16.0" /></font>
+                                </Label>
+                                <VBox prefHeight="2.0" style="-fx-background-color: #ecf0f1;" />
+                                <VBox spacing="5.0">
+                                    <children>
+                                        <Label text="Asignar Cliente:" textFill="#555555">
+                                            <font><Font name="System Bold" size="12.0" /></font>
+                                        </Label>
+                                        <ComboBox fx:id="cbClientes" maxWidth="1.1797693134862315E308" prefHeight="30.0" promptText="Seleccionar cliente..." style="-fx-cursor: hand;" />
+                                    </children>
+                                </VBox>
+                                <VBox VBox.vgrow="ALWAYS" />
+                                <VBox alignment="CENTER" prefHeight="80.0" style="-fx-background-color: #f8f9fa; -fx-background-radius: 5; -fx-border-color: #bdc3c7; -fx-border-radius: 5;">
+                                    <children>
+                                        <Label text="TOTAL A PAGAR" textFill="#7f8c8d">
+                                            <font><Font name="System Bold" size="11.0" /></font>
+                                        </Label>
+                                        <Label fx:id="lblTotalCarrito" text="0.00 €" textFill="#2196f3">
+                                            <font><Font name="System Bold" size="26.0" /></font>
+                                        </Label>
+                                    </children>
+                                </VBox>
+                                <Button fx:id="btnQuitar" maxWidth="1.1797693134862315E308" mnemonicParsing="false" onAction="#handleQuitarProducto" prefHeight="35.0" style="-fx-background-color: #e74c3c; -fx-cursor: hand;" text="❌ Quitar Línea" textFill="white">
+                                    <font><Font name="System Bold" size="13.0" /></font>
+                                </Button>
+                                <Button fx:id="btnFacturar" maxWidth="1.1797693134862315E308" mnemonicParsing="false" onAction="#handleFinalizarVenta" prefHeight="45.0" style="-fx-background-color: #2196f3; -fx-cursor: hand;" text="💳 Registrar Venta" textFill="white">
+                                    <font><Font name="System Bold" size="15.0" /></font>
+                                </Button>
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+            </content>
+        </Tab>
+
+        <Tab fx:id="tabHistorialAdmin" text="📊 Historial de Ventas (Admin)">
+            <content>
+                <VBox spacing="10.0">
+                    <padding>
+                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                    </padding>
+                    <children>
+                        <HBox alignment="CENTER_LEFT" spacing="15.0">
+                            <children>
+                                <Label text="Registro General de Facturación e Historial de Clientes" textFill="#37474f" HBox.hgrow="ALWAYS">
+                                    <font><Font name="System Bold" size="16.0" /></font>
+                                </Label>
+                                <HBox VBox.vgrow="ALWAYS" HBox.hgrow="ALWAYS" />
+                                <Button mnemonicParsing="false" onAction="#handleExportExcel" style="-fx-background-color: #1f7246; -fx-cursor: hand;" text="📥 Exportar Excel" textFill="white">
+                                    <font><Font name="System Bold" size="12.0" /></font>
+                                </Button>
+                                <Button mnemonicParsing="false" onAction="#handleExportPdf" style="-fx-background-color: #c0392b; -fx-cursor: hand;" text="📥 Exportar PDF" textFill="white">
+                                    <font><Font name="System Bold" size="12.0" /></font>
+                                </Button>
+                            </children>
+                        </HBox>
+
+                        <SplitPane dividerPositions="0.6" orientation="VERTICAL" VBox.vgrow="ALWAYS">
+                            <items>
+                                <VBox spacing="5.0">
+                                    <children>
+                                        <Label text="Ventas Realizadas:" textFill="#7f8c8d"><font><Font name="System Bold" size="11.0" /></font></Label>
+                                        <TableView fx:id="tvHistorialVentas" VBox.vgrow="ALWAYS">
+                                            <columns>
+                                                <TableColumn fx:id="colHistorialId" prefWidth="80.0" text="Nº Factura" />
+                                                <TableColumn fx:id="colHistorialFecha" prefWidth="180.0" text="Fecha / Hora" />
+                                                <TableColumn fx:id="colHistorialCliente" prefWidth="250.0" text="Cliente" />
+                                                <TableColumn fx:id="colHistorialTotal" prefWidth="150.0" text="Total Facturado" />
+                                            </columns>
+                                            <columnResizePolicy>
+                                                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                                            </columnResizePolicy>
+                                        </TableView>
+                                    </children>
+                                </VBox>
+
+                                <VBox spacing="5.0">
+                                    <children>
+                                        <Label text="Líneas de Detalle (Artículos comprados en la factura seleccionada):" textFill="#7f8c8d"><font><Font name="System Bold" size="11.0" /></font></Label>
+                                        <TableView fx:id="tvDetalleVenta" VBox.vgrow="ALWAYS">
+                                            <columns>
+                                                <TableColumn fx:id="colDetalleProducto" prefWidth="250.0" text="Producto" />
+                                                <TableColumn fx:id="colDetalleCantidad" prefWidth="100.0" text="Cantidad" />
+                                                <TableColumn fx:id="colDetallePrecioUnitario" prefWidth="150.0" text="Precio Unitario Histórico" />
+                                                <TableColumn fx:id="colDetalleSubtotal" prefWidth="150.0" text="Subtotal" />
+                                            </columns>
+                                            <columnResizePolicy>
+                                                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                                            </columnResizePolicy>
+                                        </TableView>
+                                    </children>
+                                </VBox>
+                            </items>
+                        </SplitPane>
+                    </children>
+                </VBox>
+            </content>
+        </Tab>
+    </tabs>
+</TabPane>
